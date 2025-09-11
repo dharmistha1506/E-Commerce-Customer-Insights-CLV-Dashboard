@@ -17,6 +17,7 @@ Ifdataset paths differ → update via Transform Data → Data Source Settings.
 ## Key DAX Measures
 
 ### Item Sales
+```DAX
 **ItemSales =** 
 SUMX (
     'Online Retail',
