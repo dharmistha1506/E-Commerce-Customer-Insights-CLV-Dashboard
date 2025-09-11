@@ -16,15 +16,15 @@ Ifdataset paths differ → update via Transform Data → Data Source Settings.
 
 ## Key DAX Measures
 
-### Item Sales
+
 ```DAX
-**ItemSales =** 
+ItemSales =
 SUMX (
     'Online Retail',
     'Online Retail'[Quantity] * 'Online Retail'[UnitPrice]
 )
 
-**Recency / Frequency / Monetary**
+Recency / Frequency / Monetary
 LastPurchaseDate = CALCULATE(
     MAX('Online Retail'[InvoiceDate]),
     ALLEXCEPT('Online Retail', 'Online Retail'[CustomerID])
@@ -50,7 +50,7 @@ Monetary = CALCULATE(
     ALLEXCEPT('Online Retail', 'Online Retail'[CustomerID])
 )
 
-**RFM Scores & Groups**
+RFM Scores & Groups
 RecencyScore =
 IF(
     [Monetary] = 0, 0,
@@ -106,7 +106,7 @@ SWITCH(
     "Lost"
 )
 
-**CLV**
+CLV
 PurchaseFrequencyForCLV =
 DIVIDE(
     DISTINCTCOUNT('Online Retail'[InvoiceNo]),
@@ -120,11 +120,14 @@ AVERAGEX(
 )
 
 CustomerValue = [Average Order Value] * [PurchaseFrequencyForCLV]
-
 CLV = [CustomerValue] * 1   // 1 year
 
-#### RFM Grouping Logic
+TotalQuantity = SUM('Online Retail'[Quantity])
+TotalCustomers = DISTINCTCOUNT('Online Retail'[CustomerID])
+ItemCount = DISTINCTCOUNT('Online Retail'[Description])
+```
 
+ ### RFM Grouping Logic
 Champions → High recency, frequency, and monetary
 Loyal → Consistent customers
 At Risk → Previously active, now less engaged
@@ -132,11 +135,6 @@ Potential Loyalists → New but promising
 New Customers → First purchase, low value/frequency
 Can’t Lose Them → High frequency & spend, but low recency
 Lost → Inactive, low across all metrics
-
-### Item-Level Measures
-**TotalQuantity** = SUM('Online Retail'[Quantity])
-TotalCustomers = DISTINCTCOUNT('Online Retail'[CustomerID])
-ItemCount = DISTINCTCOUNT('Online Retail'[Description])
 
 ## Dashboard Screenshots for Reference
 <img width="975" height="543" alt="image" src="https://github.com/user-attachments/assets/5bf1b2e3-5c04-493e-afc4-9c9d67cd7188" />
