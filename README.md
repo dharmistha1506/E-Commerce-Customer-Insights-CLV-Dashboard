@@ -9,9 +9,8 @@ Excel/Text Editor for CSV inspection
 
 ## Quick Start — How to Run the Project
 
-Download or clone this repository.
-Open Power BI Desktop.
-Open pbix/OnlineRetail_RFM_CLV.pbix.
+Download or clone this repository. (open Repo -> click on E-Commerce Customer Insights & CLV Dashboard file -> code ->  click on View raw to download)
+Open Power BI Desktop to open file.
 Ifdataset paths differ → update via Transform Data → Data Source Settings.
 
 ## Key DAX Measures
